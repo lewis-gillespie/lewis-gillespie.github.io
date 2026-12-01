@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1017" />
+  <meta name="description" content="Lewis Gillespie — data science, statistical thinking, and thoughtful problem solving." />
+  <title>Lewis Gillespie | Data Science Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1017;
+      --surface: #111923;
+      --surface-2: #151f2b;
+      --line: rgba(190, 209, 230, .13);
+      --text: #edf3f8;
+      --muted: #9baaba;
+      --accent: #78d6c6;
+      --accent-2: #a7b8ff;
+      --max: 1080px;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background: radial-gradient(ellipse at 80% -10%, rgba(120,214,198,.09), transparent 36%), var(--bg);
+      color: var(--text); font-family: var(--sans); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .nav-shell {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(11,16,23,.82); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font: 700 14px var(--mono); letter-spacing: -.04em; display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 18px rgba(120,214,198,.55); }
+    .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .nav-links > li { position: relative; }
+    .nav-link, .projects-toggle {
+      border: 0; background: transparent; color: var(--muted); font: 500 13px var(--mono);
+      padding: 11px 14px; border-radius: 8px; cursor: pointer; transition: color .2s, background .2s;
+    }
+    .nav-link:hover, .projects-toggle:hover, .nav-link.active { color: var(--text); background: rgba(255,255,255,.055); }
+    .projects-toggle::after { content: "⌄"; margin-left: 8px; color: var(--accent); }
+    .dropdown {
+      position: absolute; top: calc(100% + 10px); left: 0; width: 245px; padding: 8px;
+      border: 1px solid var(--line); border-radius: 12px; background: #121b26;
+      box-shadow: 0 18px 45px rgba(0,0,0,.38); opacity: 0; visibility: hidden; transform: translateY(7px);
+      transition: .18s ease;
+    }
+    .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown, .has-dropdown.open .dropdown {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+    .dropdown a { display: block; padding: 10px 12px; border-radius: 7px; font-size: 13px; color: var(--muted); }
+    .dropdown a:hover { background: rgba(120,214,198,.09); color: var(--accent); }
+    .menu-button { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 8px; padding: 8px 11px; font-size: 18px; }
+    main { min-height: 75vh; }
+    .hero { padding: clamp(84px, 12vw, 145px) 0 95px; max-width: 820px; }
+    .eyebrow { color: var(--accent); font: 12px var(--mono); letter-spacing: .13em; text-transform: uppercase; margin: 0 0 22px; }
+    h1 { font-size: clamp(42px, 7vw, 76px); letter-spacing: -.065em; line-height: 1.05; margin: 0; font-weight: 720; }
+    h1 .soft { color: #8292a5; }
+    .role { font: 500 clamp(14px, 2vw, 17px) var(--mono); color: var(--accent-2); margin: 24px 0 18px; min-height: 27px; }
+    .cursor { display: inline-block; width: 8px; height: 1em; border-right: 2px solid var(--accent); vertical-align: -2px; animation: blink 1s steps(2,start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    .intro { max-width: 650px; color: var(--muted); font-size: 17px; line-height: 1.85; margin: 0; }
+    .intro strong { color: var(--text); font-weight: 550; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+    .button { display: inline-flex; align-items: center; gap: 10px; padding: 12px 17px; border-radius: 8px; font: 600 12px var(--mono); transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .primary { background: var(--accent); color: #071411; }
+    .secondary { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .section { padding: 42px 0 94px; }
+    .section-heading { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
+    .section-heading h2 { font-size: 21px; letter-spacing: -.035em; margin: 0; }
+    .section-heading span { font: 11px var(--mono); color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .project-card { display: flex; flex-direction: column; min-height: 220px; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012)); transition: border-color .2s, transform .2s; }
+    .project-card:hover { border-color: rgba(120,214,198,.5); transform: translateY(-3px); }
+    .card-top { display: flex; justify-content: space-between; color: var(--accent); font: 11px var(--mono); }
+    .project-card h3 { font-size: 17px; margin: 26px 0 8px; letter-spacing: -.025em; }
+    .project-card p { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0 0 20px; }
+    .card-link { margin-top: auto; color: var(--accent); font: 11px var(--mono); }
+    .about-panel { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; border-top: 1px solid var(--line); padding-top: 34px; }
+    .about-panel p { margin: 0; color: var(--muted); max-width: 650px; }
+    .about-panel p + p { margin-top: 14px; }
+    .skills { display: flex; flex-wrap: wrap; align-content: start; gap: 8px; }
+    .skill { border: 1px solid var(--line); color: #c4d0dc; padding: 7px 10px; border-radius: 6px; font: 11px var(--mono); }
+    .detail-view { padding: 95px 0 120px; max-width: 760px; }
+    .back { display: inline-block; color: var(--accent); font: 12px var(--mono); margin-bottom: 32px; }
+    .detail-view h1 { font-size: clamp(38px, 6vw, 58px); }
+    .detail-view .intro { margin-top: 24px; }
+    .detail-note { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 20px; margin-top: 30px; color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid var(--line); padding: 30px 0 38px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .footer-copy { color: #778696; font: 11px var(--mono); }
+    .socials { display: flex; gap: 20px; }
+    .socials a { color: var(--muted); font: 12px var(--mono); }
+    .socials a:hover { color: var(--accent); }
+    [hidden] { display: none !important; }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 36px, var(--max)); }
+      nav { min-height: 66px; }
+      .menu-button { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 12px 18px 18px; background: #0e151e; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 3px; }
+      .nav-links.mobile-open { display: flex; }
+      .nav-links > li { width: 100%; }
+      .nav-link, .projects-toggle { width: 100%; text-align: left; display: block; }
+      .dropdown { position: static; width: 100%; display: none; opacity: 1; visibility: visible; transform: none; box-shadow: none; margin: 2px 0 6px; }
+      .has-dropdown.open .dropdown, .has-dropdown:focus-within .dropdown { display: block; }
+      .grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 185px; }
+      .about-panel { grid-template-columns: 1fr; gap: 24px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .hero { padding-top: 82px; }
+      .intro { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-shell">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Lewis Gillespie home"><span class="brand-mark"></span> LEWIS GILLESPIE</a>
+      <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a class="nav-link active" href="#home">Home</a></li>
+        <li class="has-dropdown" id="projectsMenu">
+          <button class="projects-toggle" id="projectsToggle" aria-haspopup="true" aria-expanded="false">Projects</button>
+          <div class="dropdown" aria-label="Project pages">
+            <a href="#project-sports">01 — Sports analytics</a>
+            <a href="#project-regression">02 — Statistical modeling</a>
+            <a href="#project-wrangling">03 — Data wrangling</a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div id="homePage">
+      <section class="hero" id="home">
+        <p class="eyebrow">Data science · statistics · curiosity</p>
+        <h1>Making sense<br />of <span class="soft">what matters.</span></h1>
+        <p class="role"><span id="typedRole">Data science student</span><span class="cursor" aria-hidden="true"></span></p>
+        <p class="intro">
+          I’m Lewis — a BYU student drawn to the intersection of <strong>statistics, technology, and real-world problem solving</strong>.
+          I enjoy turning messy information into clear insights, asking better questions, and sharing what the data can teach us.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="mailto:hello@example.com">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-heading"><span>01 / SELECTED WORK</span><h2>Projects</h2></div>
+        <div class="grid">
+          <a class="project-card" href="#project-sports">
+            <div class="card-top"><span>SPORTS / ANALYTICS</span><span>↗</span></div>
+            <h3>Finding the signal in sports</h3>
+            <p>Exploring performance data, useful metrics, and the stories that numbers can reveal.</p>
+            <span class="card-link">VIEW PROJECT →</span>
+          </a>
+          <a class="project-card" href="#project-regression">
+            <div class="card-top"><span>STATISTICS / MODELING</span><span>↗</span></div>
+            <h3>Explaining with models</h3>
+            <p>Using regression and inference to understand relationships, uncertainty, and fit.</p>
+            <span class="card-link">VIEW PROJECT →</span>
+          </a>
+          <a class="project-card" href="#project-wrangling">
+            <div class="card-top"><span>R / DATA WRANGLING</span><span>↗</span></div>
+            <h3>From raw data to insight</h3>
+            <p>Cleaning, reshaping, and visualizing real-world datasets with a reproducible workflow.</p>
+            <span class="card-link">VIEW PROJECT →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="section-heading"><span>02 / A LITTLE ABOUT ME</span><h2>About</h2></div>
+        <div class="about-panel">
+          <div>
+            <p>I’m studying mathematics and Japanese at Brigham Young University, building a strong foundation in quantitative reasoning and communication. I’ve also spent time in Japan teaching and learning through everyday conversations — an experience that strengthened my curiosity and adaptability.</p>
+            <p>Outside the classroom, I enjoy sports, learning languages, and working with people to make complicated things feel a little more understandable. I’m interested in opportunities where thoughtful analysis can make a practical difference.</p>
+          </div>
+          <div class="skills" aria-label="Areas of interest">
+            <span class="skill">Statistics</span><span class="skill">R</span><span class="skill">Data visualization</span>
+            <span class="skill">Regression</span><span class="skill">Exploratory analysis</span><span class="skill">Japanese</span>
+            <span class="skill">Sports analytics</span><span class="skill">Problem solving</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="detail-view" id="projectPage" hidden>
+      <a class="back" href="#projects">← BACK TO PROJECTS</a>
+      <p class="eyebrow" id="detailCategory">PROJECT</p>
+      <h1 id="detailTitle">Project title</h1>
+      <p class="intro" id="detailDescription"></p>
+      <div class="detail-note" id="detailNote"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-copy">© <span id="year"></span> LEWIS GILLESPIE · BUILT WITH CURIOSITY</div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="mailto:hello@example.com">Email ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menu = document.getElementById('projectsMenu');
+    const toggle = document.getElementById('projectsToggle');
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('mobile-open');
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.textContent = open ? '×' : '☰';
+    });
+    document.querySelectorAll('.nav-links a, .dropdown a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('mobile-open');
+        menu.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = '☰';
+      });
+    });
+
+    const projectDetails = {
+      'project-sports': {
+        category: 'PROJECT 01 / SPORTS ANALYTICS',
+        title: 'Finding the signal in sports',
+        description: 'A sports analytics project can start with a simple question: which performance measures actually help explain a team’s success? Explore patterns, compare players or teams, and communicate the result with clear visual evidence.',
+        note: 'Project starter · Add your dataset, analysis notebook, visualizations, and a short summary of the main finding here. Suggested tools: R, Python, ggplot2, and regression.'
+      },
+      'project-regression': {
+        category: 'PROJECT 02 / STATISTICAL MODELING',
+        title: 'Explaining with models',
+        description: 'Build and evaluate a statistical model to investigate relationships between variables. The goal is not just a strong fit — it is a defensible interpretation that accounts for uncertainty, assumptions, and possible confounding.',
+        note: 'Project starter · Add the research question, model specification, diagnostic plots, interpretation, and limitations. Suggested tools: R, linear regression, inference, and cross-validation.'
+      },
+      'project-wrangling': {
+        category: 'PROJECT 03 / DATA WRANGLING',
+        title: 'From raw data to insight',
+        description: 'Turn an untidy source into a dataset that is ready for exploration. Document the cleaning decisions, check for data quality issues, and create visualizations that make the structure of the data easier to understand.',
+        note: 'Project starter · Add the original data source, reproducible cleaning steps, exploratory analysis, and final visualizations. Suggested tools: R, tidyverse, rvest, and ggplot2.'
+      }
+    };
+
+    function renderRoute() {
+      const key = location.hash.replace('#', '');
+      const detail = projectDetails[key];
+      const home = document.getElementById('homePage');
+      const projectPage = document.getElementById('projectPage');
+      if (detail) {
+        home.hidden = true;
+        projectPage.hidden = false;
+        document.getElementById('detailCategory').textContent = detail.category;
+        document.getElementById('detailTitle').textContent = detail.title;
+        document.getElementById('detailDescription').textContent = detail.description;
+        document.getElementById('detailNote').textContent = detail.note;
+        window.scrollTo(0, 0);
+      } else {
+        home.hidden = false;
+        projectPage.hidden = true;
+      }
+    }
+    window.addEventListener('hashchange', renderRoute);
+    renderRoute();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const phrases = ['Data science student', 'Curious problem solver', 'Statistics enthusiast'];
+    let phrase = 0, letter = phrases[0].length, deleting = true;
+    const typed = document.getElementById('typedRole');
+    function typeLoop() {
+      const current = phrases[phrase];
+      if (deleting) {
+        letter--;
+        if (letter <= 0) { deleting = false; phrase = (phrase + 1) % phrases.length; }
+      } else {
+        letter++;
+        if (letter >= phrases[phrase].length) { deleting = true; setTimeout(typeLoop, 1500); return; }
+      }
+      typed.textContent = phrases[phrase].slice(0, Math.max(0, letter));
+      setTimeout(typeLoop, deleting ? 45 : 75);
+    }
+    setTimeout(typeLoop, 1800);
+  </script>
+</body>
+</html>
